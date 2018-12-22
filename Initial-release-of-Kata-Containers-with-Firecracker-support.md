@@ -55,7 +55,7 @@ sudo modprobe vhost_vsock
 Assuming vsock is supported, run the kata container:
 
 ```
-docker run --runtime=kata -d --name=oh-sweet alpine
+docker run --runtime=kata -itd --name=oh-sweet alpine
 ```
 
 You'll see firecracker is now running on your system, as well as a kata-shim process:
