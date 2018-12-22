@@ -46,6 +46,14 @@ sudo systemctl restart docker
 
 
 ### Run a Kata container utilizing firecracker
+
+Note, you'll need to make sure vsock is supported on your host system:
+```
+sudo modprobe vhost_vsock
+```
+
+Assuming vsock is supported, run the kata container:
+
 ```
 docker run --runtime=kata -d --name=oh-sweet alpine
 ```
