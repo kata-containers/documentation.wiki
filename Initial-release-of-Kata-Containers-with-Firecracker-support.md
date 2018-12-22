@@ -1,6 +1,6 @@
 # Kata Containers with Firecracker hypervisor
 
-The 1.5.0-rc2 release of Kata Containers introduces support for the Firecracker hypervisor. While
+The [1.5.0-rc2](https://github.com/kata-containers/runtime/releases/tag/1.5.0-rc2) release of Kata Containers introduces support for the Firecracker hypervisor. While
 we do not yet have packages available for Firecracker, we do have the built binary included as part of our
 release tarball.  A Firecracker specific tarball was created which includes all of the configurations and binaries
 required for running Kata+Firecracker.
