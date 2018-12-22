@@ -1,13 +1,13 @@
 # Kata Containers with Firecracker hypervisor
 
-The 1.5.0-rc2 release of Kata Containers introduced support for the Firecracker hypervisor. While
+The 1.5.0-rc2 release of Kata Containers introduces support for the Firecracker hypervisor. While
 we do not yet have packages available for Firecracker, we do have the built binary included as part of our
 release tarball.  A Firecracker specific tarball was created which includes all of the configurations and binaries
 required for running Kata+Firecracker.
 
 This is a quick guide to show how to quickly start playing with Kata + Firecracker in docker. This is the initial introduction, and we have plenty of work around optimizations, but I expect users to be able to use block based volumes (up to 7 per container right now) as well as multiple network interfaces with these containers.
 
-I plan to update [kata-deploy](https://github.com/kata-containers/packaging/blob/master/kata-deploy/README.md)'s container image to allow users a quick daemonset for installing and configuring Kata (with both QEMU and Firecracker) in a Kubernetes cluster which utilizes containerd and/or CRIO.  Stay tuned for this update! For now, you can install the static binaries and manually configure CRIO or containerd and start running basic pods.  See [this issue](https://github.com/kata-containers/runtime/issues/1071) for current limitations of Kata+FC in Kubernetes.
+I plan to update [kata-deploy](https://github.com/kata-containers/packaging/blob/master/kata-deploy/README.md)'s container image to allow users a quick daemonset for installing and configuring Kata (with both QEMU and Firecracker) in a Kubernetes cluster which utilizes containerd and/or CRIO.  After this we will be adding admission controller support to help navigate the spectrum of runtime's configured with runtimeClass. Stay tuned for these updates! For now, you can install the static binaries and manually configure CRIO or containerd and start running basic pods.  See [this issue](https://github.com/kata-containers/runtime/issues/1071) for current limitations of Kata+FC in Kubernetes.
 
 ## Quick Start - Docker
 
