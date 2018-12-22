@@ -45,7 +45,7 @@ sudo systemctl restart docker
 ```
 
 
-### Run a Kata container utilizing firecracker
+### Run a Kata container utilizing Firecracker
 
 Note, you'll need to make sure vsock is supported on your host system:
 ```
