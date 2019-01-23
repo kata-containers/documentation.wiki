@@ -26,6 +26,8 @@ sudo tar -xvf kata-static-1.5.0-x86_64.tar.xz -C /
 ### Install and configure Docker
 Docker 18.06 is required for running Kata with Firecracker.  For Kata+Firecracker, a block based driver like devicemapper is required.  The latest release of Docker, 18.09, does not support devicemapper and is not compatible.
 
+*NOTE* if you are changing storage drivers for Docker, please take care to cleanup existing containers and container images on your host, as these will be lost!
+
 To configure Docker for devicemapper and Kata, set  ```/etc/docker/daemon.json``` with the following contents:
 ```
 {
