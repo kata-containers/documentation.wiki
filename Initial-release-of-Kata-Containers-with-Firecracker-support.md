@@ -35,7 +35,7 @@ To configure Docker for devicemapper and Kata, set  ```/etc/docker/daemon.json``
     },
    "kata-qemu": {
       "path": "/opt/kata/bin/kata-qemu"
-    },
+    }
   },
   "storage-driver": "devicemapper"
 }
