@@ -15,7 +15,7 @@ See [this issue](https://github.com/kata-containers/documentation/issues/351) fo
 
 The static binaries are posted on our [release page](https://github.com/kata-containers/runtime/releases), and 1.5.0 can be obtained as follows:
 ```
-wget https://github.com/kata-containers/runtime/releases/download/1.5.0/kata-static-1.5.0-x86_64.tar.gz
+wget https://github.com/kata-containers/runtime/releases/download/1.5.0/kata-static-1.5.0-x86_64.tar.xz
 ```
 
 The tarball is designed to be decompressed into `/`, placing all of the files within /opt/kata/.  The runtime configuration is expected to land at /opt/kata/share/defaults/kata-containers/configuration.toml.  Your mileage will vary if you make further changes.  To install Kata on your system:
