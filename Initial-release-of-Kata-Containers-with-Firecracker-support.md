@@ -1,13 +1,13 @@
 # Kata Containers with Firecracker hypervisor
 
-The [1.5.0-rc2](https://github.com/kata-containers/runtime/releases/tag/1.5.0-rc2) release of Kata Containers introduces support for the Firecracker hypervisor. While
+The [1.5.0](https://github.com/kata-containers/runtime/releases/tag/1.5.0) release of Kata Containers introduces support for the Firecracker hypervisor. While
 we do not yet have packages available for Firecracker, we do have the built binary included as part of our
 release tarball.  A Firecracker specific tarball was created which includes all of the configurations and binaries
 required for running Kata+Firecracker.
 
 This is a quick guide to show how to quickly start playing with Kata + Firecracker in docker. This is the initial introduction, and we have plenty of work around optimizations, but I expect users to be able to use block based volumes (up to 7 per container right now) as well as multiple network interfaces with these containers.
 
-We plan to update [kata-deploy](https://github.com/kata-containers/packaging/blob/master/kata-deploy/README.md)'s container image to allow users a quick daemonset for installing and configuring Kata (with both QEMU and Firecracker) in a Kubernetes cluster which utilizes containerd and/or CRIO.  After this we will be adding admission controller support to help navigate the spectrum of runtime's configured with runtimeClass. Stay tuned for these updates! For now, you can install the static binaries and manually configure CRIO or containerd and start running basic pods.  See [this issue](https://github.com/kata-containers/runtime/issues/1071) for current limitations of Kata+FC in Kubernetes.
+See [this issue](https://github.com/kata-containers/documentation/issues/351) for current limitations of Kata+FC.
 
 ## Quick Start - Docker
 
@@ -15,12 +15,12 @@ We plan to update [kata-deploy](https://github.com/kata-containers/packaging/blo
 
 The static binaries are posted on our [release page](https://github.com/kata-containers/runtime/releases), and 1.5.0-rc2 can be obtained as follows:
 ```
-wget https://github.com/kata-containers/runtime/releases/download/1.5.0-rc2/kata-fc-static-1.5.0-rc2-x86_64.tar.gz
+wget https://github.com/kata-containers/runtime/releases/download/1.5.0-rc2/kata-static-1.5.0-x86_64.tar.gz
 ```
 
 The tarball is designed to be decompressed into `/`, placing all of the files within /opt/kata/.  The runtime configuration is expected to land at /opt/kata/share/defaults/kata-containers/configuration.toml.  Your mileage will vary if you make further changes.  To install Kata on your system:
 ```
-sudo tar -xvf kata-fc-static-1.5.0-rc2-x86_64.tar.gz -C /
+sudo tar -xvf kata-static-1.5.0-rc2-x86_64.tar.gz -C /
 ```
 
 ### Install and configure Docker
@@ -30,9 +30,12 @@ To configure Docker for devicemapper and Kata, set  ```/etc/docker/daemon.json``
 ```
 {
   "runtimes": {
-    "kata": {
-      "path": "/opt/kata/bin/kata-runtime"
-    }
+    "kata-fc": {
+      "path": "/opt/kata/bin/kata-fc"
+    },
+   "kata-qemu": {
+      "path": "/opt/kata/bin/kata-qemu"
+    },
   },
   "storage-driver": "devicemapper"
 }
@@ -55,7 +58,7 @@ sudo modprobe vhost_vsock
 Assuming vsock is supported, run the kata container:
 
 ```
-docker run --runtime=kata -itd --name=oh-sweet alpine sh
+docker run --runtime=kata-fc -itd --name=oh-sweet-fc alpine sh
 ```
 
 You'll see firecracker is now running on your system, as well as a kata-shim process:
@@ -68,12 +71,21 @@ $ ps -ae | grep -E "kata|fire"
 You can exec into the container, providing a shell into a container which is running inside
 of a firecracker based virtual machine:
 ```
-docker exec -it oh-sweet sh
+docker exec -it oh-sweet-fc sh
 #
+```
+
+You can also run a Kata Container utilizing the QEMU hypervisor:
+
+```
+docker run --runtime=kata-qemu -itd --name=oh-sweet-qemu-too alpine sh
 ```
 
 After exiting the shell, you can then remove the container:
 ```
-docker kill oh-sweet
-docker rm oh-sweet
+docker kill oh-sweet-fc
+docker kill oh-sweet-qemu-too
+docker rm oh-sweet-fc
+docker rm oh-sweet-qemu-too
+
 ```
