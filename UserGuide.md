@@ -51,6 +51,7 @@
       * [DAX](#dax)
       * [balloooning](#balloooning)
       * [pinning on the host](#pinning-on-the-host)
+      * [legacy workloads](#legacy-workloads)
    * [networking](#networking)
       * [veth](#veth)
       * [macvtap](#macvtap)
@@ -267,6 +268,18 @@ ptys, file handles, network size.
 ### balloooning
 
 ### pinning on the host
+
+### legacy workloads
+
+Some legacy workloads, such as `centos:6` and `debian:7` require the kernel `CONFIG_LEGACY_VSYSCALL_EMULATE` option
+to be enabled in order to work with their older versions of (pre-version 2.15) `glibc`'s for instance. By default
+Kata Containers kernel does not enable this feature, which may result in such workloads failing (such as `bash` creating
+a core dump etc.).
+
+The `vsyscall` feature can be enabled in the Kata kernel without a recompile, by adding `vsyscall=emulate` to the
+kernel parameters in the Kata Containers config file.
+
+Note, this change will affect *all* Kata Containers launched, and may reduce the security of your containers.
 
 ## Networking
 
