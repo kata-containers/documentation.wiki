@@ -30,8 +30,8 @@ Comparison of running Kata with a `image=` entry with running Kata with an `init
 ## pros
 
 - *De facto* Linux init daemon.
-- Avoids having to "re-invent the wheel" by implementing additional functionality in the agent - just drop in a standard service.
-- Automatically handles mounting standard mounts (`/dev`, *etc*).
+- Avoids having to "re-invent the wheel" by implementing additional functionality in the agent - just drop in a standard service, otherwise the logic has to be implemented on the agent 
+- Automatically handles mounting standard mounts (`/dev`, *etc*) (agent as init already handle it as well)
 - Leverage systemd boot time performance improvements from Clear Linux.
 - Allows underlying osbuilder distro to be changed with minimal impact on the environment.
 
@@ -39,3 +39,16 @@ Comparison of running Kata with a `image=` entry with running Kata with an `init
 
 - Large binary - bloats image.
 - Large potential attack surface.
+  - Image needs to be updated not only with agent related changes but also to fix Systemd CVEs
+- Sometimes from upgrades of systemd break use cases
+- Possible slower boot time as systemd has to start first and its services, then the kata agent is started
+
+## Features missing with agent as init from system
+
+- Launch a terminal to allow run a debug console
+- Redirect agent logs using vsocks (for opentracing support)
+- Allow launch additional binaries (service like) 
+
+
+## Other binaries that kata needs inside the guest
+- iptables: used by kata agent to setup iptables rules inside the guest, it uses the iptables provided by the os guest.
