@@ -1,0 +1,41 @@
+* [Comparing Rootfs images with initrd images](#comparing-rootfs-images-with-initrd-images)
+* [Why images use an init daemon](#why-images-use-an-init-daemon)
+* [systemd as the image init daemon](#systemd-as-the-image-init-daemon)
+  * [pros](#pros)
+  * [cons](#cons)
+
+This page provides information on Kata Containers
+["mini O/S"](https://github.com/kata-containers/documentation/blob/master/architecture.md#root-filesystem-image)
+images.
+
+# Comparing Rootfs images with initrd images
+
+Comparison of running Kata with a `image=` entry with running Kata with an `initrd=` entry in the `configuration.toml` configuration file.
+
+| Feature | systemd-specific | Available in image | Available in initrd | Notes |
+|-|-|-|-|-|
+| Agent log messages with `use_vsock=true` | yes | yes | no | Uses `kata-journald-host-redirect.service`. |
+| [Debug console](https://github.com/kata-containers/documentation/blob/master/Developer-Guide.md#set-up-a-debug-console)| yes | yes | no | |
+| [Guest time sync](https://github.com/kata-containers/osbuilder/pull/256) | yes | yes | no | Uses chrony. |
+| [Static tracing](https://github.com/kata-containers/agent/blob/master/TRACING.md#primary-trace-types) | yes | yes | no | Currently relies on `kata-agent.service` to shutdown VM. |
+| Start agent | "yes" but easy to change | yes | yes | `kata-agent` **is** the init daemon in an initrd image. |
+
+# Why images use an init daemon
+
+- Ability to manage services.
+- Allows users to add additional services to custom images.
+
+# systemd as the image init daemon
+
+## pros
+
+- *De facto* Linux init daemon.
+- Avoids having to "re-invent the wheel" by implementing additional functionality in the agent - just drop in a standard service.
+- Automatically handles mounting standard mounts (`/dev`, *etc*).
+- Leverage systemd boot time performance improvements from Clear Linux.
+- Allows underlying osbuilder distro to be changed with minimal impact on the environment.
+
+## cons
+
+- Large binary - bloats image.
+- Large potential attack surface.
