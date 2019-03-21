@@ -42,14 +42,24 @@ Comparison of running Kata with a `image=` entry with running Kata with an `init
   - Image needs to be updated not only with agent related changes but also to fix Systemd CVEs
 - Sometimes from upgrades of systemd break use cases
 - Possible slower boot time as systemd has to start first and its services, then the kata agent is started
+- For maintenance purposes it would be better reduce the testing matrix with just one or 2 variants of the images (all using agent or systemd as agent)
+
 
 ## Features missing with agent as init from systemd
 
-- Launch a terminal to allow run a debug console
-- Redirect agent logs using vsocks (for opentracing support)
-- Allow launch additional binaries (service like) 
+- Launch in kernel terminal a program or logs (`tty=Stty0`): Launch a bash session for debug or logs for proxy
+- Redirect agent logs using vsocks: Use case or opentracing
+- Allow launch additional binaries (service like): Use case launch chrony
 
 
 ## Other binaries that kata needs inside the guest
 - iptables: used by kata agent to setup iptables rules inside the guest, it uses the iptables provided by the os guest.
-- chrony: Synchronize guest clock with host 
+- chrony: Synchronize guest clock with host
+
+# Long term solution
+
+As part of Kata Containers project simplification  we should evaluate how to reduce the kata complexity and this is a key
+point. By providing a de facto image solution will help for:
+
+- Easier testing with only one rootfs flavor (talking about agent as init or not)
+- Easy to use for end users, instead of bring a lot of documentation to users about what image use depending its use cases just provide only working solution. This will be a benefit too when OS provides take kata, instead of let them pick one image variant (that later a user may need to change and build manually). 
