@@ -43,7 +43,7 @@ Comparison of running Kata with a `image=` entry with running Kata with an `init
 - Sometimes from upgrades of systemd break use cases
 - Possible slower boot time as systemd has to start first and its services, then the kata agent is started
 
-## Features missing with agent as init from system
+## Features missing with agent as init from systemd
 
 - Launch a terminal to allow run a debug console
 - Redirect agent logs using vsocks (for opentracing support)
