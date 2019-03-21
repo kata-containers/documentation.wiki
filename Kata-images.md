@@ -52,3 +52,4 @@ Comparison of running Kata with a `image=` entry with running Kata with an `init
 
 ## Other binaries that kata needs inside the guest
 - iptables: used by kata agent to setup iptables rules inside the guest, it uses the iptables provided by the os guest.
+- chrony: Synchronize guest clock with host 
