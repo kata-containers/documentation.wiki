@@ -22,7 +22,7 @@ images.
 |-|-|-|-|-|-|
 | rootfs | systemd | good | small | `image=` | Flexible as easy to customise. |
 | rootfs | agent | faster | small | n/a | No advantage over using `initrd=`. |
-| initrd | agent | fastest | smallest | `initrd=` | Not flexible - all extra functionality needs to be provided by the agent. |
+| initrd | agent | fastest | smallest | `initrd=` | Not flexible - users cannot just add an extra service to a custom image. All extra functionality needs to be provided by the agent ("re-inventing the wheel"). |
 | initrd | systemd | n/a | n/a | - | No advantage over using `image=`. |
 
 ## Specific features
