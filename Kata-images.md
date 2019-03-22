@@ -1,8 +1,11 @@
 * [Comparing Rootfs images with initrd images](#comparing-rootfs-images-with-initrd-images)
 * [Why images use an init daemon](#why-images-use-an-init-daemon)
 * [systemd as the image init daemon](#systemd-as-the-image-init-daemon)
-  * [pros](#pros)
-  * [cons](#cons)
+    * [pros](#pros)
+    * [cons](#cons)
+    * [Features missing with agent as init from systemd](#features-missing-with-agent-as-init-from-systemd)
+    * [Other binaries that kata needs inside the guest](#other-binaries-that-kata-needs-inside-the-guest)
+* [Long term solution](#long-term-solution)
 
 This page provides information on Kata Containers
 ["mini O/S"](https://github.com/kata-containers/documentation/blob/master/architecture.md#root-filesystem-image)
