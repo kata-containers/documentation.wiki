@@ -8,6 +8,7 @@
     * [Features missing with agent as init from systemd](#features-missing-with-agent-as-init-from-systemd)
     * [Other binaries that kata needs inside the guest](#other-binaries-that-kata-needs-inside-the-guest)
 * [Long term solution](#long-term-solution)
+* [References](#references)
 
 This page provides information on Kata Containers
 ["mini O/S"](https://github.com/kata-containers/documentation/blob/master/architecture.md#root-filesystem-image)
@@ -80,3 +81,7 @@ point. By providing a de facto image solution will help for:
 
 - Easier testing with only one rootfs flavor (talking about agent as init or not)
 - Easy to use for end users, instead of bring a lot of documentation to users about what image use depending its use cases just provide only working solution. This will be a benefit too when OS provides take kata, instead of let them pick one image variant (that later a user may need to change and build manually). 
+
+# References
+
+- [Using the agent as the init daemon in rootfs images](https://github.com/kata-containers/runtime/pull/768).
