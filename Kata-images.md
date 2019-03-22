@@ -1,4 +1,6 @@
 * [Comparing Rootfs images with initrd images](#comparing-rootfs-images-with-initrd-images)
+    * [General](#general)
+    * [Specific features](#specific-features)
 * [Why images use an init daemon](#why-images-use-an-init-daemon)
 * [systemd as the image init daemon](#systemd-as-the-image-init-daemon)
     * [pros](#pros)
@@ -12,6 +14,17 @@ This page provides information on Kata Containers
 images.
 
 # Comparing Rootfs images with initrd images
+
+## General
+
+| Image type | init | Boot speed | Image Size | Config option | Notes |
+|-|-|-|-|-|-|
+| rootfs | systemd | good | small | `image=` | Flexible as easy to customise. |
+| rootfs | agent | faster | small | n/a | No advantage over using `initrd=`. |
+| initrd | agent | fastest | smallest | `initrd=` | Not flexible - all extra functionality needs to be provided by the agent. |
+| initrd | systemd | n/a | n/a | - | No advantage over using `image=`. |
+
+## Specific features
 
 Comparison of running Kata with a `image=` entry with running Kata with an `initrd=` entry in the `configuration.toml` configuration file.
 
