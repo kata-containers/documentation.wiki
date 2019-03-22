@@ -48,7 +48,7 @@ Comparison of running Kata with a `image=` entry with running Kata with an `init
 ## pros
 
 - *De facto* Linux init daemon.
-- Avoids having to "re-invent the wheel" by implementing additional functionality in the agent - just drop in a standard service, otherwise the logic has to be implemented on the agent 
+- Avoids having to "re-invent the wheel" by implementing additional functionality in the agent - just drop in a standard service, otherwise the logic has to be implemented on the agent Examples: use systemd modules-load to load out-of-tree drivers that are installed on the rootfs.
 - Automatically handles mounting standard mounts (`/dev`, *etc*) (agent as init already handle it as well)
 - Leverage systemd boot time performance improvements from Clear Linux.
 - Allows underlying osbuilder distro to be changed with minimal impact on the environment.
