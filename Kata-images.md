@@ -19,9 +19,10 @@ Comparison of running Kata with a `image=` entry with running Kata with an `init
 |-|-|-|-|-|
 | Agent log messages with `use_vsock=true` | yes | yes | no | Uses `kata-journald-host-redirect.service`. |
 | [Debug console](https://github.com/kata-containers/documentation/blob/master/Developer-Guide.md#set-up-a-debug-console)| yes | yes | no | |
+| Factory | no | no | yes | |
 | [Guest time sync](https://github.com/kata-containers/osbuilder/pull/256) | yes | yes | no | Uses chrony. |
-| [Static tracing](https://github.com/kata-containers/agent/blob/master/TRACING.md#primary-trace-types) | yes | yes | no | Currently relies on `kata-agent.service` to shutdown VM. |
 | Start agent | "yes" but easy to change | yes | yes | `kata-agent` **is** the init daemon in an initrd image. |
+| [Static tracing](https://github.com/kata-containers/agent/blob/master/TRACING.md#primary-trace-types) | yes | yes | no | Currently relies on `kata-agent.service` to shutdown VM. |
 
 # Why images use an init daemon
 
