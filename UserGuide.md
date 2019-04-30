@@ -225,9 +225,13 @@ Briefly explain that Kata maps in rootfs differently depending on the host side 
 
 #### kernel-per-pod
 
+See [this issue](https://github.com/kata-containers/documentation/issues/294) for more details on how to configure per-pod kernels
+
 ### rootfs
 
 #### images
+
+See [this issue](https://github.com/kata-containers/documentation/issues/294) for more details on how to configure per-pod images
 
 #### initrd
 
