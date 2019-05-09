@@ -64,6 +64,7 @@
       * [seccomp](#seccomp)
       * [AppArmor](#apparmor)
 * [Workloads](#workloads)
+   * [X11 containers](#x11-containers)
 * [Appendix](#appendix)
    * [Things that are missing...](#things-that-are-missing)
 
