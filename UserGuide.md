@@ -63,6 +63,7 @@
       * [SElinux](#selinux)
       * [seccomp](#seccomp)
       * [AppArmor](#apparmor)
+* [Workloads](#workloads)
 * [Appendix](#appendix)
    * [Things that are missing...](#things-that-are-missing)
 
@@ -338,6 +339,20 @@ seccomp can be enabled by building a new rootfs image using [osbuilder](https://
 
 [AppArmor](https://en.wikipedia.org/wiki/AppArmor) support is [not currently present](https://github.com/kata-containers/runtime/issues/707)
  in Kata Containers.
+
+# Workloads
+
+Some containers (workloads) may require special treatment to run under Kata Containers - in particular
+workloads that have close interactions with the host, such as those using `--privileged` mode or handing
+in host side items such as `sockets`.
+
+This section will detail known 'special' use cases, and where possible, additions, tweaks and workarounds that
+can be used to enable such workloads to function under Kata Containers.
+
+## X11 containers
+
+The [x11docker](https://github.com/mviereck/x11docker#container-runtime) is known to be able to run at least
+a subset of X11 applications under Kata Containers. See the project documentation for more details.
 
 # Appendix
 
