@@ -8,4 +8,4 @@ Installation
 
 Constrains
 
-- [CPU](https://github.com/kata-containers/documentation/blob/master/constraints/cpu.md)
+- [CPU](https://github.com/kata-containers/documentation/blob/master/design/cpu-constraints.md)
