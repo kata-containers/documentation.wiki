@@ -180,7 +180,7 @@ imposed upon them via [hard or soft limits](https://docs.docker.com/config/conta
 ### memory allocation
 
 If no constraints are set, then Kata Containers will set the VM memory size using a
-combination of the [value set in the runtime config file](https://github.com/kata-containers/runtime/blob/master/cli/config/configuration.toml.in#L80-L83), which is [2048 MiB](https://github.com/kata-containers/runtime/blob/master/Makefile#L131-L132) by default, plus 
+combination of the [value set in the runtime config file](https://github.com/kata-containers/runtime/blob/master/cli/config/configuration-qemu.toml.in#L78), which is [2048 MiB](https://github.com/kata-containers/runtime/blob/master/Makefile#L146) by default, plus 
 the addition of the requested constraint.
 
 Kata Containers gets the memory constraint information from the OCI JSON file passed to it
@@ -193,7 +193,7 @@ For Kubernetes, you can set up [memory limits and requests](https://kubernetes.i
 
 If the container orchestrator provides CPU constraints, then Kata Containers configures the
 VM per those constraints (rounded up to the nearest whole CPU), plus one extra CPU (to cater
-for any VM overheads). More details can be found in the [cpu constraints document](https://github.com/kata-containers/documentation/blob/master/constraints/cpu.md)
+for any VM overheads). More details can be found in the [cpu constraints document](https://github.com/kata-containers/documentation/blob/master/design/cpu-constraints.md)
 
 ## filesystems and storage
 
