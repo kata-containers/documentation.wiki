@@ -9,6 +9,15 @@ This is a quick guide to show how to quickly start playing with Kata + Firecrack
 
 See [this issue](https://github.com/kata-containers/documentation/issues/351) for current limitations of Kata+FC.
 
+## Pre-requisuites
+
+In order to run Kata + Firecracker, there are a few mandatory requirements your host system/container stack will need to support:
+
+- Your host most support the `vhost_vsock` kernel module
+- Your container stack must provide a block based storage ('graph driver'), such as `devicemapper`
+
+Without these pre-requisites, Kata + Firecracker will not work.
+
 ## Quick Start - Docker
 
 ### Get the static binaries
