@@ -31,8 +31,8 @@ Comparison of running Kata with a `image=` entry with running Kata with an `init
 
 | Feature | systemd-specific | Available in image | Available in initrd | Notes |
 |-|-|-|-|-|
-| Agent log messages with `use_vsock=true` | yes | yes | no | Uses `kata-journald-host-redirect.service`. |
-| [Debug console](https://github.com/kata-containers/documentation/blob/master/Developer-Guide.md#set-up-a-debug-console)| yes | yes | no | Would require the agent as init to handle spawning a shell, etc. |
+| Agent log messages with `use_vsock=true` | yes | yes | yes | Uses `kata-journald-host-redirect.service`. |
+| [Debug console](https://github.com/kata-containers/documentation/blob/master/Developer-Guide.md#set-up-a-debug-console)| yes | yes | yes | Would require the agent as init to handle spawning a shell, etc. |
 | Factory | no | no | yes | |
 | [Guest time sync](https://github.com/kata-containers/osbuilder/pull/256) | yes | yes | no | Uses chrony. Plan to introduce a gRPC feature for the initrd scenario. |
 | Start agent | "yes" but easy to change | yes | yes | `kata-agent` **is** the init daemon in an initrd image. |
